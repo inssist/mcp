@@ -2,7 +2,10 @@
   "mcpServers": {
     "inssist": {
       "command": "npx",
-      "args": ["-y", "@inssist/mcp"]
+      "args": [
+        "-y",
+        "@inssist/mcp@2.3.0"
+      ]
     }
   }
 }

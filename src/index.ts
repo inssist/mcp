@@ -51,8 +51,8 @@ const readPort = () => {
 
 const PAIRING_GUIDANCE = [
   'No INSSIST browser is connected to this MCP server yet.',
-  'Ask the user to: open instagram.com in Chrome, open the INSSIST menu, click "Connect to AI Agents"',
-  'and turn the toggle on. Pairing is automatic; the panel shows "Connected" within a few seconds.',
+  'Ask the user to: open instagram.com in Chrome, open the INSSIST menu, click "AI agents"',
+  'and turn the switch on. Pairing is automatic and takes a few seconds.',
   'Retry the call once they confirm.',
 ].join(' ')
 

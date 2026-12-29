@@ -42,7 +42,7 @@ const manifest = {
     'music, pull insights and audience reports, download media. Personal, creator and business ' +
     'accounts alike. Everything runs on your computer; no password or token is ever shared.\n\n' +
     'Setup: install INSSIST in Chrome, open instagram.com, click the INSSIST menu, choose ' +
-    '**Connect to AI Agents** and turn the toggle on.',
+    '**AI agents** and turn the switch on.',
   author: pkg.author,
   homepage: pkg.homepage,
   documentation: pkg.homepage,

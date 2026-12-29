@@ -39,7 +39,7 @@ export type BridgeParam = {
   required?: boolean
 }
 
-/** Mirrors `inssist-ext/imports/mcp/mcp-bridge-manifest.json` entries exactly. */
+/** Mirrors `inssist-ext/imports/app/mcp/mcp-bridge-manifest.json` entries exactly. */
 export type BridgeManifestEntry = {
   name: string
   description: string

@@ -148,6 +148,99 @@
       "source": "actor"
     },
     {
+      "name": "comment_rule_create",
+      "description": "Create a comment-to-DM rule: when a comment on your post contains a keyword, INSSIST DMs its author and can also reply publicly. Runs in Chrome while it is open, within the daily DM limits of DM Manager. Relay `notRunning` to the user, it says why rules do not fire yet.",
+      "params": [
+        {
+          "name": "keywords",
+          "type": "array",
+          "description": "Words to look for in a comment, up to 30. Any of them matches, in any case.",
+          "required": true
+        },
+        {
+          "name": "dm",
+          "type": "string",
+          "description": "DM text with the link in it. `{@name}` is the first name, `{Hi|Hey}` picks one at random.",
+          "required": true
+        },
+        {
+          "name": "publicReply",
+          "type": "string",
+          "description": "Public reply to the comment, same placeholders. Omit for none.",
+          "required": false
+        },
+        {
+          "name": "posts",
+          "type": "array",
+          "description": "Your posts to watch: media ids, shortcodes or URLs, up to 50. Omit for all posts.",
+          "required": false
+        },
+        {
+          "name": "autoSend",
+          "type": "boolean",
+          "description": "True sends without asking. Default false: each reply waits for the user in DM Manager > Ready to send. Set it only when the user agreed to automatic sending.",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Rule name, up to 80 characters. Default: made from the first keyword.",
+          "required": false
+        }
+      ],
+      "pro": true,
+      "risk": "write",
+      "source": "actor",
+      "paced": false
+    },
+    {
+      "name": "comment_rule_delete",
+      "description": "Delete a comment-to-DM rule. Permanent. Replies it queued are skipped, sent messages stay sent. To stop it for a while use comment_rule_pause.",
+      "params": [
+        {
+          "name": "ruleId",
+          "type": "string",
+          "description": "Rule id from comment_rule_create or comment_rules_list.",
+          "required": true
+        }
+      ],
+      "pro": true,
+      "risk": "write",
+      "source": "actor",
+      "paced": false
+    },
+    {
+      "name": "comment_rule_pause",
+      "description": "Pause a comment-to-DM rule, or resume it with `resume: true`. Replies it has already queued still go out.",
+      "params": [
+        {
+          "name": "ruleId",
+          "type": "string",
+          "description": "Rule id from comment_rule_create or comment_rules_list.",
+          "required": true
+        },
+        {
+          "name": "resume",
+          "type": "boolean",
+          "description": "True to turn a paused rule back on; default false.",
+          "required": false
+        }
+      ],
+      "pro": true,
+      "risk": "write",
+      "source": "actor",
+      "paced": false
+    },
+    {
+      "name": "comment_rules_list",
+      "description": "List the comment-to-DM rules of DM Manager with how often each fired, the daily DM limits, and `notRunning` with the reasons why rules do not fire now.",
+      "params": [],
+      "pro": true,
+      "risk": "read",
+      "source": "actor",
+      "paced": false
+    },
+    {
       "name": "comments_list",
       "description": "List comments on a post and their replies.",
       "params": [
@@ -340,7 +433,7 @@
     },
     {
       "name": "downloads_status",
-      "description": "Progress of a downloads_start job: items saved per type and whether it finished, paused or failed. Once on disk, reports the folder and json-manifest path (each file with likes, comments, caption). Omit jobId to list all downloads.",
+      "description": "Progress of a downloads_start job: items saved and failed per type, whether reels are still being counted (total null meanwhile), and whether it finished, paused or failed. Once on disk, reports the folder and json-manifest path (each file with likes, comments, caption). Omit jobId to list all downloads.",
       "params": [
         {
           "name": "jobId",
@@ -826,13 +919,13 @@
         {
           "name": "bannedWords",
           "type": "string",
-          "description": "Space-separated words; skip leads whose posts contain them.",
+          "description": "Comma-separated words; skip leads whose posts contain them. A quoted word matches whole words only.",
           "required": false
         },
         {
           "name": "bannedUsernames",
           "type": "string",
-          "description": "Space-separated @usernames to skip.",
+          "description": "Space- or comma-separated @usernames to skip.",
           "required": false
         },
         {
@@ -939,7 +1032,7 @@
     },
     {
       "name": "ig_fetch_post",
-      "description": "Fetch one post by url or shortcode: caption, owner, media type, like/comment counts, timestamp, media urls. Works for /p/, /reel/, /tv/. Like ig_fetch_posts plus owner and full-size media.",
+      "description": "Fetch one post by url or shortcode: caption, owner, media type, like/comment counts, timestamp, media urls. Works for /p/, /reel/, /tv/. Like ig_fetch_posts plus owner and full-size media. When another account hides the like count, likes is null and likesHidden is true.",
       "params": [
         {
           "name": "url",
@@ -960,7 +1053,7 @@
     },
     {
       "name": "ig_fetch_posts",
-      "description": "Fetch most recent posts of an account: caption, media type, likes, comments, timestamp, shortcode, permalink, and whether it is pinned, has comments turned off or is liked by you. Pinned posts first, then newest first. Pages internally; returns nextCursor when more remain.",
+      "description": "Fetch most recent posts of an account: caption, media type, likes, comments, timestamp, shortcode, permalink, and whether it is pinned, has comments turned off or is liked by you. When another account hides the like count, likes is null and likesHidden is true. Pinned posts first, then newest first. Pages internally; returns nextCursor when more remain.",
       "params": [
         {
           "name": "username",
@@ -1032,7 +1125,7 @@
     },
     {
       "name": "ig_hashtag_posts",
-      "description": "Posts for a hashtag, as on Instagram's hashtag search page. One page per call.",
+      "description": "Posts for a hashtag, as on Instagram's hashtag search page. One page per call. When another account hides the like count, likes is null and likesHidden is true.",
       "params": [
         {
           "name": "tag",
@@ -1053,12 +1146,12 @@
     },
     {
       "name": "ig_post_delete",
-      "description": "Permanently delete a published Instagram post. Own posts only. This cannot be undone. To remove an unpublished draft or a scheduled post from the queue, use draft_delete instead.",
+      "description": "Permanently delete a published Instagram post, reel or story. Own media only. This cannot be undone. To remove an unpublished draft or a scheduled post from the queue, use draft_delete instead.",
       "params": [
         {
           "name": "post",
           "type": "string",
-          "description": "Post: media id, shortcode, or URL.",
+          "description": "Post, reel or story: media id, shortcode, or URL (a story URL too).",
           "required": true
         }
       ],
@@ -1137,7 +1230,7 @@
     },
     {
       "name": "insights_report",
-      "description": "Read an insights_collect scan: progress while scanning, then metrics — engagement, best times, weekday/hour heatmap, post types, top posts, trends, posting frequency, follower growth. If followers were scanned, also audience quality (bot/suspicious/fresh/clean) and mutual overlap.",
+      "description": "Read an insights_collect scan: progress while scanning, then metrics — engagement, best times, weekday/hour heatmap, post types, top posts, trends, posting frequency, follower growth. If followers were scanned, also audience quality (bot/suspicious/fresh/clean) and mutual overlap. Posts whose owner hides the likes (postsWithHiddenLikes) are left out of likes and engagement, which are null when no post is left; in topPosts they go last, with likes null and likesHidden true.",
       "params": [
         {
           "name": "username",

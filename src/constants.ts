@@ -3,7 +3,7 @@
  * port move is one diff.
  *
  * The INSSIST extension holds a mirror of `BRIDGE_PORT` and `PROTOCOL_VERSION`
- * (`inssist-ext/imports/mcp/mcp-protocol.ts`). Change one, change the other.
+ * (`inssist-ext/imports/app/mcp/mcp-protocol.ts`). Change one, change the other.
  */
 
 export const PACKAGE_NAME = '@inssist/mcp'

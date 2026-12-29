@@ -1,0 +1,44 @@
+{
+  "name": "inssist",
+  "version": "2.3.0",
+  "description": "Drive your own logged-in Instagram session through the INSSIST extension: read profiles, posts and DMs, publish and schedule content, pull analytics, download media.",
+  "author": {
+    "name": "INSSIST",
+    "email": "inssist@slashed.io",
+    "url": "https://inssist.com"
+  },
+  "homepage": "https://inssist.com/instagram-mcp",
+  "repository": "https://github.com/inssist/mcp",
+  "license": "MIT",
+  "keywords": [
+    "instagram",
+    "instagram-mcp",
+    "social-media",
+    "content-scheduling",
+    "instagram-analytics",
+    "instagram-dm"
+  ],
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "INSSIST",
+    "shortDescription": "Work in your Instagram session",
+    "longDescription": "Lets an agent work inside your own logged-in Instagram session through the INSSIST browser extension: read profiles, posts and DMs, publish and schedule posts, reels and stories, answer comments and messages, pull insights and audience reports, and download media. For creators and small teams who run Instagram from a computer. Works with personal, creator and business accounts. Needs Chrome or another Chromium browser with INSSIST installed and Instagram open, and Node.js 22 or newer. Some tools need an INSSIST PRO plan.",
+    "developerName": "INSSIST",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://inssist.com/instagram-mcp",
+    "supportURL": "https://inssist.com/support",
+    "privacyPolicyURL": "https://inssist.com/privacy",
+    "termsOfServiceURL": "https://inssist.com/terms",
+    "defaultPrompt": [
+      "Who am I logged in as, and how many followers do I have?",
+      "List my unread DMs and draft a reply to the first one. Don't send it.",
+      "Schedule reel.mp4 as a reel for tomorrow 9am."
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

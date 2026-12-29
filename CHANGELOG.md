@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.3.0 (2026-12-26)
+
+- New tools `comment_rule_create`, `comment_rules_list`, `comment_rule_pause` and `comment_rule_delete`:
+  comment-to-DM rules that INSSIST runs on its own. They need INSSIST 42.0.0 or newer; with an older
+  extension the other 62 tools work as before.
+- The plugin for Claude Code, Codex and Cursor lives in `plugin/` and runs an exact server version.
+- The connection steps name the menu entry and the panel states as the extension shows them.
+- The readme lists all 66 tools, says which are free and which need a newer extension, covers more
+  apps, describes other Instagram MCP servers correctly, and links the Glama listing.
+
 ## 2.2.0 (2026-11-15)
 
 - `draft_create` / `draft_update` take `linkText` to label a story link sticker (up to 60 chars,

@@ -12,7 +12,7 @@ import type { BridgeManifestEntry, BridgeParam } from './protocol.js'
  * to a harness, with no browser running. Calls against it answer with pairing guidance
  * instead of pretending to work.
  *
- * The snapshot is a build-time copy of `inssist-ext/imports/mcp/mcp-bridge-manifest.json`,
+ * The snapshot is a build-time copy of `inssist-ext/imports/app/mcp/mcp-bridge-manifest.json`,
  * refreshed by `scripts/sync-manifest.mjs`.
  */
 
@@ -95,6 +95,7 @@ export const annotate = (entry: BridgeManifestEntry): McpToolAnnotations => ({
 /** Tools that delete, overwrite or sever something that exists; everything else only adds. */
 const DESTRUCTIVE_TOOLS = new Set([
   'comment_delete',
+  'comment_rule_delete',
   'dm_remove',
   'draft_delete',
   'draft_update',
